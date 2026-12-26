@@ -386,8 +386,18 @@ int port_mixer_put_percent(const char *name, unsigned int percent)
 	value = min + (long)(((long long)(max - min) * percent) / 100);
 
 	channels = uinfo.count ? uinfo.count : 1;
-	if (channels > k->count)
-		channels = k->count;
+	/*
+	 * 不能用 k->count 钳通道数：ALSA kcontrol 的 k->count 是"同一元素
+	 * 的份数"（SOF 控件创建时为 1），真实通道数由 info 回调给出
+	 * （PGA1.0=2、Dmic0=4）。此前 `if (channels > k->count) channels =
+	 * k->count` 把每次百分比 put 钳成 1 声道，再 memset 清零其余通道：
+	 *   - 固件实证：PGA1.0 播放音量 put 发出 channel0=65536, channel1=0
+	 *     → 右声道被静音 → 双扬声器只有左声道出声，右声道只剩功放上电
+	 *     一声"音爆"；
+	 *   - Dmic0 Capture Volume 发出 ch0=655434, ch1/2/3=0 → 采集只剩
+	 *     通道 0 有信号（探针 ich0 100%、ich1..3 0%）。
+	 * 只按 ucontrol 数组容量钳制，保证绝不越界。
+	 */
 	if (channels > ARRAY_SIZE(ucontrol.value.integer.value))
 		channels = ARRAY_SIZE(ucontrol.value.integer.value);
 
