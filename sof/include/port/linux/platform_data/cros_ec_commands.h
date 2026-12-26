@@ -1,0 +1,4 @@
+#ifndef _PORT_LINUX_PLATFORM_DATA_CROS_EC_COMMANDS_H_H
+#define _PORT_LINUX_PLATFORM_DATA_CROS_EC_COMMANDS_H_H
+#include <linux/types.h>
+#endif

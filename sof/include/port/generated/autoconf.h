@@ -1,0 +1,3 @@
+#ifndef _PORT_GENERATED_AUTOCONF_H
+#define _PORT_GENERATED_AUTOCONF_H
+#endif

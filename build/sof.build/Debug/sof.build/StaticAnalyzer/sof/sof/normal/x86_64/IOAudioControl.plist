@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+ <key>clang_version</key>
+<string>Apple clang version 17.0.0 (clang-1700.6.4.2)</string>
+ <key>diagnostics</key>
+ <array>
+  <dict>
+   <key>path</key>
+   <array>
+    <dict>
+     <key>kind</key><string>event</string>
+     <key>location</key>
+     <dict>
+      <key>line</key><integer>125</integer>
+      <key>col</key><integer>8</integer>
+      <key>file</key><integer>0</integer>
+     </dict>
+     <key>ranges</key>
+     <array>
+       <array>
+        <dict>
+         <key>line</key><integer>125</integer>
+         <key>col</key><integer>7</integer>
+         <key>file</key><integer>0</integer>
+        </dict>
+        <dict>
+         <key>line</key><integer>125</integer>
+         <key>col</key><integer>25</integer>
+         <key>file</key><integer>0</integer>
+        </dict>
+       </array>
+     </array>
+     <key>depth</key><integer>0</integer>
+     <key>extended_message</key>
+     <string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+     <key>message</key>
+     <string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+    </dict>
+   </array>
+   <key>description</key><string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+   <key>category</key><string>Logic error</string>
+   <key>type</key><string>Suspicious number object conversion</string>
+   <key>check_name</key><string>osx.NumberObjectConversion</string>
+   <!-- This hash is experimental and going to change! -->
+   <key>issue_hash_content_of_line_in_context</key><string>b2769ba9b470fa544b404658ac44db8b</string>
+  <key>issue_context_kind</key><string>C++ method</string>
+  <key>issue_context</key><string>sendChangeNotification</string>
+  <key>issue_hash_function_offset</key><string>22</string>
+  <key>location</key>
+  <dict>
+   <key>line</key><integer>125</integer>
+   <key>col</key><integer>8</integer>
+   <key>file</key><integer>0</integer>
+  </dict>
+  <key>ExecutedLines</key>
+  <dict>
+   <key>0</key>
+   <array>
+    <integer>125</integer>
+   </array>
+  </dict>
+  </dict>
+  <dict>
+   <key>path</key>
+   <array>
+    <dict>
+     <key>kind</key><string>event</string>
+     <key>location</key>
+     <dict>
+      <key>line</key><integer>491</integer>
+      <key>col</key><integer>9</integer>
+      <key>file</key><integer>0</integer>
+     </dict>
+     <key>ranges</key>
+     <array>
+       <array>
+        <dict>
+         <key>line</key><integer>491</integer>
+         <key>col</key><integer>5</integer>
+         <key>file</key><integer>0</integer>
+        </dict>
+        <dict>
+         <key>line</key><integer>497</integer>
+         <key>col</key><integer>5</integer>
+         <key>file</key><integer>0</integer>
+        </dict>
+       </array>
+     </array>
+     <key>depth</key><integer>0</integer>
+     <key>extended_message</key>
+     <string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+     <key>message</key>
+     <string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+    </dict>
+   </array>
+   <key>description</key><string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+   <key>category</key><string>Logic error</string>
+   <key>type</key><string>Suspicious number object conversion</string>
+   <key>check_name</key><string>osx.NumberObjectConversion</string>
+   <!-- This hash is experimental and going to change! -->
+   <key>issue_hash_content_of_line_in_context</key><string>83dd435abe126cbffd21755bed7402a2</string>
+  <key>issue_context_kind</key><string>C++ method</string>
+  <key>issue_context</key><string>setValue</string>
+  <key>issue_hash_function_offset</key><string>3</string>
+  <key>location</key>
+  <dict>
+   <key>line</key><integer>491</integer>
+   <key>col</key><integer>9</integer>
+   <key>file</key><integer>0</integer>
+  </dict>
+  <key>ExecutedLines</key>
+  <dict>
+   <key>0</key>
+   <array>
+    <integer>491</integer>
+   </array>
+  </dict>
+  </dict>
+  <dict>
+   <key>path</key>
+   <array>
+    <dict>
+     <key>kind</key><string>event</string>
+     <key>location</key>
+     <dict>
+      <key>line</key><integer>517</integer>
+      <key>col</key><integer>9</integer>
+      <key>file</key><integer>0</integer>
+     </dict>
+     <key>ranges</key>
+     <array>
+       <array>
+        <dict>
+         <key>line</key><integer>517</integer>
+         <key>col</key><integer>5</integer>
+         <key>file</key><integer>0</integer>
+        </dict>
+        <dict>
+         <key>line</key><integer>523</integer>
+         <key>col</key><integer>5</integer>
+         <key>file</key><integer>0</integer>
+        </dict>
+       </array>
+     </array>
+     <key>depth</key><integer>0</integer>
+     <key>extended_message</key>
+     <string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+     <key>message</key>
+     <string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+    </dict>
+   </array>
+   <key>description</key><string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+   <key>category</key><string>Logic error</string>
+   <key>type</key><string>Suspicious number object conversion</string>
+   <key>check_name</key><string>osx.NumberObjectConversion</string>
+   <!-- This hash is experimental and going to change! -->
+   <key>issue_hash_content_of_line_in_context</key><string>83dd435abe126cbffd21755bed7402a2</string>
+  <key>issue_context_kind</key><string>C++ method</string>
+  <key>issue_context</key><string>setValue</string>
+  <key>issue_hash_function_offset</key><string>29</string>
+  <key>location</key>
+  <dict>
+   <key>line</key><integer>517</integer>
+   <key>col</key><integer>9</integer>
+   <key>file</key><integer>0</integer>
+  </dict>
+  <key>ExecutedLines</key>
+  <dict>
+   <key>0</key>
+   <array>
+    <integer>517</integer>
+   </array>
+  </dict>
+  </dict>
+  <dict>
+   <key>path</key>
+   <array>
+    <dict>
+     <key>kind</key><string>event</string>
+     <key>location</key>
+     <dict>
+      <key>line</key><integer>536</integer>
+      <key>col</key><integer>9</integer>
+      <key>file</key><integer>0</integer>
+     </dict>
+     <key>ranges</key>
+     <array>
+       <array>
+        <dict>
+         <key>line</key><integer>536</integer>
+         <key>col</key><integer>5</integer>
+         <key>file</key><integer>0</integer>
+        </dict>
+        <dict>
+         <key>line</key><integer>539</integer>
+         <key>col</key><integer>5</integer>
+         <key>file</key><integer>0</integer>
+        </dict>
+       </array>
+     </array>
+     <key>depth</key><integer>0</integer>
+     <key>extended_message</key>
+     <string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+     <key>message</key>
+     <string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+    </dict>
+   </array>
+   <key>description</key><string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+   <key>category</key><string>Logic error</string>
+   <key>type</key><string>Suspicious number object conversion</string>
+   <key>check_name</key><string>osx.NumberObjectConversion</string>
+   <!-- This hash is experimental and going to change! -->
+   <key>issue_hash_content_of_line_in_context</key><string>6678898e91cdc76ebdf682f7316856c6</string>
+  <key>issue_context_kind</key><string>C++ method</string>
+  <key>issue_context</key><string>setValue</string>
+  <key>issue_hash_function_offset</key><string>7</string>
+  <key>location</key>
+  <dict>
+   <key>line</key><integer>536</integer>
+   <key>col</key><integer>9</integer>
+   <key>file</key><integer>0</integer>
+  </dict>
+  <key>ExecutedLines</key>
+  <dict>
+   <key>0</key>
+   <array>
+    <integer>536</integer>
+   </array>
+  </dict>
+  </dict>
+  <dict>
+   <key>path</key>
+   <array>
+    <dict>
+     <key>kind</key><string>event</string>
+     <key>location</key>
+     <dict>
+      <key>line</key><integer>715</integer>
+      <key>col</key><integer>9</integer>
+      <key>file</key><integer>0</integer>
+     </dict>
+     <key>ranges</key>
+     <array>
+       <array>
+        <dict>
+         <key>line</key><integer>715</integer>
+         <key>col</key><integer>5</integer>
+         <key>file</key><integer>0</integer>
+        </dict>
+        <dict>
+         <key>line</key><integer>717</integer>
+         <key>col</key><integer>5</integer>
+         <key>file</key><integer>0</integer>
+        </dict>
+       </array>
+     </array>
+     <key>depth</key><integer>0</integer>
+     <key>extended_message</key>
+     <string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+     <key>message</key>
+     <string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+    </dict>
+   </array>
+   <key>description</key><string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+   <key>category</key><string>Logic error</string>
+   <key>type</key><string>Suspicious number object conversion</string>
+   <key>check_name</key><string>osx.NumberObjectConversion</string>
+   <!-- This hash is experimental and going to change! -->
+   <key>issue_hash_content_of_line_in_context</key><string>42c135b831e66d3103e43b50fba166c4</string>
+  <key>issue_context_kind</key><string>C++ method</string>
+  <key>issue_context</key><string>getIntValue</string>
+  <key>issue_hash_function_offset</key><string>5</string>
+  <key>location</key>
+  <dict>
+   <key>line</key><integer>715</integer>
+   <key>col</key><integer>9</integer>
+   <key>file</key><integer>0</integer>
+  </dict>
+  <key>ExecutedLines</key>
+  <dict>
+   <key>0</key>
+   <array>
+    <integer>715</integer>
+   </array>
+  </dict>
+  </dict>
+  <dict>
+   <key>path</key>
+   <array>
+    <dict>
+     <key>kind</key><string>event</string>
+     <key>location</key>
+     <dict>
+      <key>line</key><integer>1100</integer>
+      <key>col</key><integer>13</integer>
+      <key>file</key><integer>0</integer>
+     </dict>
+     <key>ranges</key>
+     <array>
+       <array>
+        <dict>
+         <key>line</key><integer>1100</integer>
+         <key>col</key><integer>9</integer>
+         <key>file</key><integer>0</integer>
+        </dict>
+        <dict>
+         <key>line</key><integer>1106</integer>
+         <key>col</key><integer>9</integer>
+         <key>file</key><integer>0</integer>
+        </dict>
+       </array>
+     </array>
+     <key>depth</key><integer>0</integer>
+     <key>extended_message</key>
+     <string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+     <key>message</key>
+     <string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+    </dict>
+   </array>
+   <key>description</key><string>Converting a pointer value of type &apos;class OSNumber *&apos; to a scalar boolean value; instead, either compare the pointer to nullptr or call a method on &apos;class OSNumber *&apos; to get the scalar value</string>
+   <key>category</key><string>Logic error</string>
+   <key>type</key><string>Suspicious number object conversion</string>
+   <key>check_name</key><string>osx.NumberObjectConversion</string>
+   <!-- This hash is experimental and going to change! -->
+   <key>issue_hash_content_of_line_in_context</key><string>202ddf195b6eced88f61915ec2ce3b1a</string>
+  <key>issue_context_kind</key><string>C++ method</string>
+  <key>issue_context</key><string>setProperties</string>
+  <key>issue_hash_function_offset</key><string>7</string>
+  <key>location</key>
+  <dict>
+   <key>line</key><integer>1100</integer>
+   <key>col</key><integer>13</integer>
+   <key>file</key><integer>0</integer>
+  </dict>
+  <key>ExecutedLines</key>
+  <dict>
+   <key>0</key>
+   <array>
+    <integer>1100</integer>
+   </array>
+  </dict>
+  </dict>
+ </array>
+ <key>files</key>
+ <array>
+  <string>/Users/xiaoyanmaomao/Documents/SOF/sof/sof/src/ioa/IOAudioControl.cpp</string>
+ </array>
+</dict>
+</plist>

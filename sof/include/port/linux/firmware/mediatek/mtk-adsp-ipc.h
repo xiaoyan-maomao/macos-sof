@@ -1,0 +1,4 @@
+#ifndef _PORT_LINUX_FIRMWARE_MEDIATEK_MTK-ADSP-IPC_H_H
+#define _PORT_LINUX_FIRMWARE_MEDIATEK_MTK-ADSP-IPC_H_H
+#include <linux/types.h>
+#endif

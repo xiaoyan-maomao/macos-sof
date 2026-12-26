@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+ <key>clang_version</key>
+<string>Apple clang version 17.0.0 (clang-1700.6.4.2)</string>
+ <key>diagnostics</key>
+ <array>
+  <dict>
+   <key>path</key>
+   <array>
+    <dict>
+     <key>kind</key><string>event</string>
+     <key>location</key>
+     <dict>
+      <key>line</key><integer>103</integer>
+      <key>col</key><integer>3</integer>
+      <key>file</key><integer>0</integer>
+     </dict>
+     <key>ranges</key>
+     <array>
+       <array>
+        <dict>
+         <key>line</key><integer>103</integer>
+         <key>col</key><integer>7</integer>
+         <key>file</key><integer>0</integer>
+        </dict>
+        <dict>
+         <key>line</key><integer>103</integer>
+         <key>col</key><integer>21</integer>
+         <key>file</key><integer>0</integer>
+        </dict>
+       </array>
+     </array>
+     <key>depth</key><integer>0</integer>
+     <key>extended_message</key>
+     <string>Value stored to &apos;r&apos; is never read</string>
+     <key>message</key>
+     <string>Value stored to &apos;r&apos; is never read</string>
+    </dict>
+   </array>
+   <key>description</key><string>Value stored to &apos;r&apos; is never read</string>
+   <key>category</key><string>Unused code</string>
+   <key>type</key><string>Dead assignment</string>
+   <key>check_name</key><string>deadcode.DeadStores</string>
+   <!-- This hash is experimental and going to change! -->
+   <key>issue_hash_content_of_line_in_context</key><string>ff1e05a12c43c9cc9c1a8f134c6e525f</string>
+  <key>issue_context_kind</key><string>function</string>
+  <key>issue_context</key><string>kobject_add</string>
+  <key>issue_hash_function_offset</key><string>13</string>
+  <key>location</key>
+  <dict>
+   <key>line</key><integer>103</integer>
+   <key>col</key><integer>3</integer>
+   <key>file</key><integer>0</integer>
+  </dict>
+  <key>ExecutedLines</key>
+  <dict>
+   <key>0</key>
+   <array>
+    <integer>103</integer>
+   </array>
+  </dict>
+  </dict>
+  <dict>
+   <key>path</key>
+   <array>
+    <dict>
+     <key>kind</key><string>event</string>
+     <key>location</key>
+     <dict>
+      <key>line</key><integer>1031</integer>
+      <key>col</key><integer>31</integer>
+      <key>file</key><integer>1</integer>
+     </dict>
+     <key>ranges</key>
+     <array>
+       <array>
+        <dict>
+         <key>line</key><integer>1031</integer>
+         <key>col</key><integer>31</integer>
+         <key>file</key><integer>1</integer>
+        </dict>
+        <dict>
+         <key>line</key><integer>1031</integer>
+         <key>col</key><integer>34</integer>
+         <key>file</key><integer>1</integer>
+        </dict>
+       </array>
+       <array>
+        <dict>
+         <key>line</key><integer>1031</integer>
+         <key>col</key><integer>38</integer>
+         <key>file</key><integer>1</integer>
+        </dict>
+        <dict>
+         <key>line</key><integer>1031</integer>
+         <key>col</key><integer>44</integer>
+         <key>file</key><integer>1</integer>
+        </dict>
+       </array>
+     </array>
+     <key>depth</key><integer>0</integer>
+     <key>extended_message</key>
+     <string>Value stored to &apos;dapm&apos; during its initialization is never read</string>
+     <key>message</key>
+     <string>Value stored to &apos;dapm&apos; during its initialization is never read</string>
+    </dict>
+   </array>
+   <key>description</key><string>Value stored to &apos;dapm&apos; during its initialization is never read</string>
+   <key>category</key><string>Unused code</string>
+   <key>type</key><string>Dead initialization</string>
+   <key>check_name</key><string>deadcode.DeadStores</string>
+   <!-- This hash is experimental and going to change! -->
+   <key>issue_hash_content_of_line_in_context</key><string>d5f56d477f1db6fe08f9ad72a5223fe0</string>
+  <key>issue_context_kind</key><string>function</string>
+  <key>issue_context</key><string>dapm_new_mux</string>
+  <key>issue_hash_function_offset</key><string>1</string>
+  <key>location</key>
+  <dict>
+   <key>line</key><integer>1031</integer>
+   <key>col</key><integer>31</integer>
+   <key>file</key><integer>1</integer>
+  </dict>
+  <key>ExecutedLines</key>
+  <dict>
+   <key>1</key>
+   <array>
+    <integer>1031</integer>
+   </array>
+  </dict>
+  </dict>
+  <dict>
+   <key>path</key>
+   <array>
+    <dict>
+     <key>kind</key><string>event</string>
+     <key>location</key>
+     <dict>
+      <key>line</key><integer>2459</integer>
+      <key>col</key><integer>8</integer>
+      <key>file</key><integer>1</integer>
+     </dict>
+     <key>ranges</key>
+     <array>
+       <array>
+        <dict>
+         <key>line</key><integer>2459</integer>
+         <key>col</key><integer>8</integer>
+         <key>file</key><integer>1</integer>
+        </dict>
+        <dict>
+         <key>line</key><integer>2459</integer>
+         <key>col</key><integer>12</integer>
+         <key>file</key><integer>1</integer>
+        </dict>
+       </array>
+       <array>
+        <dict>
+         <key>line</key><integer>2459</integer>
+         <key>col</key><integer>16</integer>
+         <key>file</key><integer>1</integer>
+        </dict>
+        <dict>
+         <key>line</key><integer>2459</integer>
+         <key>col</key><integer>24</integer>
+         <key>file</key><integer>1</integer>
+        </dict>
+       </array>
+     </array>
+     <key>depth</key><integer>0</integer>
+     <key>extended_message</key>
+     <string>Value stored to &apos;state&apos; during its initialization is never read</string>
+     <key>message</key>
+     <string>Value stored to &apos;state&apos; during its initialization is never read</string>
+    </dict>
+   </array>
+   <key>description</key><string>Value stored to &apos;state&apos; during its initialization is never read</string>
+   <key>category</key><string>Unused code</string>
+   <key>type</key><string>Dead initialization</string>
+   <key>check_name</key><string>deadcode.DeadStores</string>
+   <!-- This hash is experimental and going to change! -->
+   <key>issue_hash_content_of_line_in_context</key><string>5a98b9417cbef989621886b4b573a77c</string>
+  <key>issue_context_kind</key><string>function</string>
+  <key>issue_context</key><string>dapm_widget_show_component</string>
+  <key>issue_hash_function_offset</key><string>3</string>
+  <key>location</key>
+  <dict>
+   <key>line</key><integer>2459</integer>
+   <key>col</key><integer>8</integer>
+   <key>file</key><integer>1</integer>
+  </dict>
+  <key>ExecutedLines</key>
+  <dict>
+   <key>1</key>
+   <array>
+    <integer>2459</integer>
+   </array>
+  </dict>
+  </dict>
+  <dict>
+   <key>path</key>
+   <array>
+    <dict>
+     <key>kind</key><string>event</string>
+     <key>location</key>
+     <dict>
+      <key>line</key><integer>4365</integer>
+      <key>col</key><integer>3</integer>
+      <key>file</key><integer>1</integer>
+     </dict>
+     <key>ranges</key>
+     <array>
+       <array>
+        <dict>
+         <key>line</key><integer>4365</integer>
+         <key>col</key><integer>9</integer>
+         <key>file</key><integer>1</integer>
+        </dict>
+        <dict>
+         <key>line</key><integer>4365</integer>
+         <key>col</key><integer>19</integer>
+         <key>file</key><integer>1</integer>
+        </dict>
+       </array>
+     </array>
+     <key>depth</key><integer>0</integer>
+     <key>extended_message</key>
+     <string>Value stored to &apos;dai&apos; is never read</string>
+     <key>message</key>
+     <string>Value stored to &apos;dai&apos; is never read</string>
+    </dict>
+   </array>
+   <key>description</key><string>Value stored to &apos;dai&apos; is never read</string>
+   <key>category</key><string>Unused code</string>
+   <key>type</key><string>Dead assignment</string>
+   <key>check_name</key><string>deadcode.DeadStores</string>
+   <!-- This hash is experimental and going to change! -->
+   <key>issue_hash_content_of_line_in_context</key><string>d1760bf45c7eebe5f0b605eb3c3dae11</string>
+  <key>issue_context_kind</key><string>function</string>
+  <key>issue_context</key><string>snd_soc_dapm_link_dai_widgets</string>
+  <key>issue_hash_function_offset</key><string>22</string>
+  <key>location</key>
+  <dict>
+   <key>line</key><integer>4365</integer>
+   <key>col</key><integer>3</integer>
+   <key>file</key><integer>1</integer>
+  </dict>
+  <key>ExecutedLines</key>
+  <dict>
+   <key>1</key>
+   <array>
+    <integer>4365</integer>
+   </array>
+  </dict>
+  </dict>
+ </array>
+ <key>files</key>
+ <array>
+  <string>/Users/xiaoyanmaomao/Documents/SOF/sof/sof/include/port/linux/sysfs.h</string>
+  <string>/Users/xiaoyanmaomao/Documents/SOF/sof/sof/asoc/soc-dapm.c</string>
+ </array>
+</dict>
+</plist>

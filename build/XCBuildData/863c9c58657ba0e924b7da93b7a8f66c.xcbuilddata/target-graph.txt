@@ -1,0 +1,2 @@
+Target dependency graph (1 target)
+Target 'sof' in project 'sof' (no dependencies)
