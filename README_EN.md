@@ -128,17 +128,6 @@ sof.kext project (this directory)
     ├── codecs/                 Linux sound/soc/codecs verbatim (es8316.c is the
     │                           one actually used — ES8336 is ES8316-compatible)
     └── include/port/           Linux header shims (dmi/regmap/gpiod/…)
-
-Repository root (../)
-├── IOAUDIO_CONTRACT.md         IOAudioFamily contract study + incident history
-├── IPC3_DATAFLOW_UNDERSTANDING.md  How IPC3/topology load/data path work
-├── VOODOOHDA_STUDY.md          VoodooHDA reference (takeTimeStamp et al.)
-├── tools/                      sof-logger (firmware log decoder) + trace scripts
-├── sof-bin-2026.09.2/          SOF firmware/topology/ldc release used here
-├── sof-2.15.1/, linux-v6.14/, linux-v7.3/   Linux reference trees
-├── acpi/                       Disassembled ACPI of this machine (DSDT/NHLT…)
-├── VoodooI2C-master/ etc.      Source of the I2C kexts ES8336 depends on
-└── collect_sof_linux.sh, sof_diag.txt     Ubuntu reference-collection script
 ```
 
 ## Build & install

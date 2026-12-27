@@ -108,17 +108,6 @@ sof.kext 工程（本目录）
     ├── codecs/                 Linux sound/soc/codecs 原版（实际用 es8316.c
     │                           —— ES8336 与 ES8316 同族兼容）
     └── include/port/           Linux 头文件 shim（dmi/regmap/gpiod/…）
-
-仓库根目录（../）
-├── IOAUDIO_CONTRACT.md         IOAudioFamily 契约精读 + 历史坑（panic 复盘）
-├── IPC3_DATAFLOW_UNDERSTANDING.md  IPC3/拓扑装载/数据面工作原理
-├── VOODOOHDA_STUDY.md          VoodooHDA 的 takeTimeStamp 等参照实现
-├── tools/                      sof-logger（固件日志解码）+ trace 解析脚本
-├── sof-bin-2026.09.2/          SOF 固件/拓扑/ldc 发布包（本机 firmware 来源）
-├── sof-2.15.1/、linux-v6.14/、linux-v7.3/   Linux 参考源码树
-├── acpi/                       本机 ACPI 表反汇编（DSDT/NHLT…，GPIO/I2C 依据）
-├── VoodooI2C-master/ 等        ES8336 所依赖的 I2C kext 参考源码
-└── collect_sof_linux.sh、sof_diag.txt    Ubuntu 实机对照采集脚本与快照
 ```
 
 ## 构建与安装
