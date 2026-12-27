@@ -18,7 +18,9 @@ DSP（cAVS 2.5）+ ES8336 编解码器 + 板载 DMIC 麦克风阵列完整工作
 - **编解码器**：Everest ES8336，挂在 I2C2（`8086:51ea`）0x10，ACPI HID `ESSX8336`
 - **播放链**：PCM0P → PGA1.0 → SSP0.OUT（I2S 24/32-bit @48 kHz）→ ES8336 → 双扬声器
 - **采集链**：DMIC0（PDM0+PDM1，4 声道）→ EQIIR → Dmic0(PGA) → PCM1C → 主机
-- **固件**：SOF v2.2.6（`sof-adl.ri`）+ `sof-adl-es8336-dmic4ch-ssp0.tplg`，均以 C 数组形式内嵌进 kext
+- **固件**：SOF v2.2.6 整套 IPC3 平台镜像（10 张 .ri）+ `sof-adl-es8336-dmic4ch-ssp0.tplg`
+  内嵌进 kext；默认用 `sof-adl.ri`，可用 `SOF-Firmware` 属性在启动时换用
+  任意一张内嵌镜像（见下文"更换固件"）
 
 ## 哪些地方"绑死"了本机
 
@@ -29,7 +31,8 @@ DSP（cAVS 2.5）+ ES8336 编解码器 + 板载 DMIC 麦克风阵列完整工作
 | --- | --- | --- |
 | PCI 匹配 ID | `8086:51c8` 等（Info.plist） | Info.plist |
 | ES8336 I2C | I2C2 = PCI `8086:51ea`，地址 0x10，HID `ESSX8336` | DSDT `\_SB.PC00.I2C2.ESSX` |
-| 固件 + 拓扑 | `sof-adl.ri` v2.2.6 + `sof-adl-es8336-dmic4ch-ssp0.tplg`（内嵌） | 本机 NHLT/拓扑选型 |
+| 固件 | ~~单张硬编码~~ **已可更换**：内嵌 v2.2.6 全部 10 张 IPC3 `.ri` + 5 条官方别名，`SOF-Firmware` 属性可换 | sof-bin-v2.2.6 intel-signed |
+| 拓扑 | `sof-adl-es8336-dmic4ch-ssp0.tplg`（内嵌、唯一） | 本机 NHLT/拓扑选型 |
 | 功放使能 GPIO | GPP_D1（speakers-enable，active-low）；GPP_D2 为 headphone-enable | DSDT ESSX `_CRS` GpioIo #0/#1 |
 | MCLK 引脚 | GPP_D19（I2S_MCLK1_OUT，BIOS 锁，需解锁 + native2） | DSDT GNUM 推导 |
 | GPIO 社区基址 SBRG | 从 PNVA 位流手工解出 `0x74932018+0x9c` | DSDT PNVA |
@@ -37,7 +40,51 @@ DSP（cAVS 2.5）+ ES8336 编解码器 + 板载 DMIC 麦克风阵列完整工作
 | 采样率 | 仅 48 kHz（SSP/MCLK 按此配置） | 拓扑 + hw_params 拒绝其余 |
 
 多机器化的方向：把这些信息从 ACPI/NHLT 在运行时枚举（GPIO 映射、SBRG、
-MCLK pad、codec HID/地址、拓扑选型），并把内嵌固件改为按机器选择装载。
+MCLK pad、codec HID/地址、拓扑选型）。固件已先一步改为"内嵌全平台镜像 +
+按请求名分发 + 属性可换"（见下节），不再绑死单一镜像。
+
+## 更换固件（SOF-Firmware 属性）
+
+kext 内嵌 SOF v2.2.6 intel-signed 的全部 10 张 IPC3 平台镜像
+（src/fw/sof_fw_*.c 由 tools/embed_fw.py 生成，tools/verify_embed_fw.py
+逐字节校验），注册表见 src/fw/sof_fw_registry.c：
+
+| 镜像 | 平台 |
+| --- | --- |
+| `sof-adl.ri`（默认） | ADL-P |
+| `sof-adl-n.ri` | ADL-N |
+| `sof-adl-s.ri` | ADL-S |
+| `sof-apl.ri` | APL |
+| `sof-cnl.ri` | CNL |
+| `sof-ehl.ri` | EHL |
+| `sof-icl.ri` | ICL |
+| `sof-jsl.ri` | JSL |
+| `sof-tgl.ri` | TGL |
+| `sof-tgl-h.ri` | TGL-H |
+| 别名：`sof-cfl/cml.ri`→cnl，`sof-glk.ri`→apl，`sof-rpl.ri`→adl，`sof-rpl-s.ri`→adl-s | 同镜像 |
+
+设置 OpenCore **DeviceProperties**（音频 PCI 设备，如
+`PciRoot(0x0)/Pci(0x1F,0x3)`）的字符串属性 `SOF-Firmware` =
+上表任一文件名，即可在不重编译的情况下让 probe 用该镜像替代请求到的
+那张（换回来删掉该属性即可）。驱动校验：名字必须严格在表内（否则拒绝
+并按默认继续，不会静默换错）；生效后 IORegistry 可见：
+
+- `SOF-FwOverride`：当前生效的覆盖名
+- `SOF-FwFile`：实际装载的固件镜像名
+- SOF-Log 里 `fw: serving ... for request 'intel/sof/sof-adl.ri'` 一行可核对
+
+```xml
+<!-- config.plist 示例（DeviceProperties -> Add） -->
+<key>PciRoot(0x0)/Pci(0x1F,0x3)</key>
+<dict>
+    <key>SOF-Firmware</key>
+    <string>sof-tgl.ri</string>
+</dict>
+```
+
+注意：换镜像只解决"固件装载"这一层；目标平台的 chip_info/desc/机器驱动/
+拓扑（第 2-4 步）尚未通用化前，换非 ADL 的镜像预期会在 fw_ready/机器
+匹配处失败——这正是用来验证"固件层可更换"的实验。
 
 ## 目录结构
 
@@ -54,7 +101,7 @@ sof.kext 工程（本目录）
     │   │                       GPIO(pinctrl 直写 GPP_D1/D2)、pcm/ucm 桩
     │   ├── kernel/sof_iokit.cpp IOKit 边界：物理连续 DMA、I2C（VoodooI2C
     │   │                       nub callPlatformFunction）、ES8336 寄存器转储
-    │   └── fw/                 内嵌固件 sof-adl.ri 与 ES8336 拓扑
+    │   └── fw/                 内嵌固件注册表（10 张 .ri + 别名 + ES8336 拓扑；sof_fw_embed.h 为带长度声明）
     ├── alsa/                   Linux sound/soc/sof 原版（ipc3/pcm/topology/…）
     ├── asoc/                   Linux ASoC core 原版（soc-core/dapm/pcm/…）
     │   └── intel/boards/sof_es8336.c   机器驱动原版
@@ -104,6 +151,7 @@ kext 把全部状态发布在 IORegistry，`ioreg -l -w0 -p IOService -n SOFAudi
 | 属性 | 内容 |
 | --- | --- |
 | `SOF-BootStep` / `SOF-Error` | 引导进度阶段码 / 最近错误码 |
+| `SOF-FwFile` / `SOF-FwOverride` | 实际装载的固件镜像 / 生效的 SOF-Firmware 覆盖 |
 | `SOF-FwState` | 固件状态字 |
 | `SOF-Irq` | 中断过滤器/线程计数 |
 | `SOF-Fmt` | 当前播放格式（Hz/位深/声道） |
@@ -147,8 +195,11 @@ min/max/非零%，`pio/reg/outok/outiso…`=UserClient IO 统计。
 
 ## 已知待办 / 多机器路线图
 
+- [x] **固件可更换（已完成 2026-12-27）**：内嵌 v2.2.6 全部 IPC3 平台镜像，
+      按请求名分发，`SOF-Firmware` 属性可换；`SOF-FwFile` 可核验
 - [ ] **多机器支持（进行中）**：GPIO 映射、SBRG、MCLK pad、codec HID/I2C 地址、
-      拓扑与固件选择全部改为运行时从 ACPI/NHLT 枚举；去掉本机硬编码
+      拓扑选择改为运行时从 ACPI/NHLT 枚举；去掉本机硬编码（余下三步：
+      Codec 多化 → TPLG 多化 → ACPI 运行时枚举）
 - [ ] SSP BCLK=2.4MHz（50 bit/帧）与标准 48k I2S 的核对
 - [ ] 耳机插拔（ES8336 GPIO3 jack detect）与 Headphone 路径
 - [ ] 移除 convert/clip 内容探针（`g_conv_live_*` / `g_clip_live_*`）

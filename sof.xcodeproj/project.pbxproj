@@ -17,7 +17,16 @@
 		3223525F0BEBB9B5600A66B6 /* int_log.c in Sources */ = {isa = PBXBuildFile; fileRef = D5BC90223DFCA9CEFBF86829 /* int_log.c */; settings = {COMPILER_FLAGS = "-w"; }; };
 		3A563C6D9AF687951C777268 /* BigNum128.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 09508BFD3F26787F0298F215 /* BigNum128.cpp */; };
 		3A6C6501A6AA83CF465E0CCA /* sof_fw_adl.c in Sources */ = {isa = PBXBuildFile; fileRef = 67C76D817C8DB74D259838D1 /* sof_fw_adl.c */; };
-		4CC1E8D8FB78D2092FF40275 /* IOAudioStream.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6A1D9626B53FF2F16D4BB213 /* IOAudioStream.cpp */; };
+		56AF590D3B65B445536C9E1E /* sof_fw_registry.c in Sources */ = {isa = PBXBuildFile; fileRef = E5C163CC96971FF7DB5CCBA6 /* sof_fw_registry.c */; };
+		5D5BC65B4BCB027725D680A4 /* sof_fw_adl_n.c in Sources */ = {isa = PBXBuildFile; fileRef = 1FC3BB04CEA3AF75FF4860E3 /* sof_fw_adl_n.c */; };
+		424DA34637CD9FA14EADD443 /* sof_fw_adl_s.c in Sources */ = {isa = PBXBuildFile; fileRef = 62CA9B82618CE6AE8CA95096 /* sof_fw_adl_s.c */; };
+		828D99B301341DEC4E80EB6D /* sof_fw_apl.c in Sources */ = {isa = PBXBuildFile; fileRef = F5F4B9140B395B6C8A917D02 /* sof_fw_apl.c */; };
+		246738C7FF2A4050F1F071A2 /* sof_fw_cnl.c in Sources */ = {isa = PBXBuildFile; fileRef = D925F70E0721DD216B17508E /* sof_fw_cnl.c */; };
+		C3AD8517A07B9064105D611D /* sof_fw_ehl.c in Sources */ = {isa = PBXBuildFile; fileRef = 68120F190E1DDBD39FACB282 /* sof_fw_ehl.c */; };
+		6449C10A0B970D5E772ED0DF /* sof_fw_icl.c in Sources */ = {isa = PBXBuildFile; fileRef = 76EECC2184D349B6B0A5EF17 /* sof_fw_icl.c */; };
+		0CCBA9C0F963FB45DCDA7FB2 /* sof_fw_jsl.c in Sources */ = {isa = PBXBuildFile; fileRef = 284C6B86DFAB630D768AC3C8 /* sof_fw_jsl.c */; };
+		5554B1A6D6EF27D75EFC09B5 /* sof_fw_tgl.c in Sources */ = {isa = PBXBuildFile; fileRef = 2F7DF7704713A4A1BFE052C7 /* sof_fw_tgl.c */; };
+		DCDD61FCA5525DBBAD478ED0 /* sof_fw_tgl_h.c in Sources */ = {isa = PBXBuildFile; fileRef = 812D7C395BEC99842D621AE6 /* sof_fw_tgl_h.c */; };		4CC1E8D8FB78D2092FF40275 /* IOAudioStream.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6A1D9626B53FF2F16D4BB213 /* IOAudioStream.cpp */; };
 		55C3E39A8449A132C31FC2B2 /* da7219-aad.c in Sources */ = {isa = PBXBuildFile; fileRef = 7C5188211EAD507F79DEC310 /* da7219-aad.c */; settings = {COMPILER_FLAGS = "-w"; }; };
 		59B7CB03C0176CCAF05ABC19 /* max98927.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A479361D947608EEFE01052 /* max98927.c */; settings = {COMPILER_FLAGS = "-w"; }; };
 		607B17E5341BB276BCDBB0E2 /* sof.c in Sources */ = {isa = PBXBuildFile; fileRef = D305DD705372C425C3846A50 /* sof.c */; };
@@ -549,7 +558,16 @@
 		65A6C6ACCEEE230B89554E5C /* sof.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sof.h; sourceTree = "<group>"; };
 		66D4AF6FB85854B51358779C /* tokens.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = tokens.h; sourceTree = "<group>"; };
 		67C76D817C8DB74D259838D1 /* sof_fw_adl.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sof_fw_adl.c; sourceTree = "<group>"; };
-		685461ED1C6920FA84DA11D0 /* IOAudioDevice.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IOAudioDevice.h; sourceTree = "<group>"; };
+		E5C163CC96971FF7DB5CCBA6 /* sof_fw_registry.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sof_fw_registry.c; sourceTree = "<group>"; };
+		1FC3BB04CEA3AF75FF4860E3 /* sof_fw_adl_n.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sof_fw_adl_n.c; sourceTree = "<group>"; };
+		62CA9B82618CE6AE8CA95096 /* sof_fw_adl_s.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sof_fw_adl_s.c; sourceTree = "<group>"; };
+		F5F4B9140B395B6C8A917D02 /* sof_fw_apl.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sof_fw_apl.c; sourceTree = "<group>"; };
+		D925F70E0721DD216B17508E /* sof_fw_cnl.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sof_fw_cnl.c; sourceTree = "<group>"; };
+		68120F190E1DDBD39FACB282 /* sof_fw_ehl.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sof_fw_ehl.c; sourceTree = "<group>"; };
+		76EECC2184D349B6B0A5EF17 /* sof_fw_icl.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sof_fw_icl.c; sourceTree = "<group>"; };
+		284C6B86DFAB630D768AC3C8 /* sof_fw_jsl.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sof_fw_jsl.c; sourceTree = "<group>"; };
+		2F7DF7704713A4A1BFE052C7 /* sof_fw_tgl.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sof_fw_tgl.c; sourceTree = "<group>"; };
+		812D7C395BEC99842D621AE6 /* sof_fw_tgl_h.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sof_fw_tgl_h.c; sourceTree = "<group>"; };		685461ED1C6920FA84DA11D0 /* IOAudioDevice.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IOAudioDevice.h; sourceTree = "<group>"; };
 		6953F8B65D656FCB3839CD86 /* data_blob.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = data_blob.h; sourceTree = "<group>"; };
 		6A1D9626B53FF2F16D4BB213 /* IOAudioStream.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = IOAudioStream.cpp; sourceTree = "<group>"; };
 		6A53B5BD73E27A3AF8B65853 /* xa_type_def.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = xa_type_def.h; sourceTree = "<group>"; };
@@ -1701,6 +1719,16 @@
 			isa = PBXGroup;
 			children = (
 				67C76D817C8DB74D259838D1 /* sof_fw_adl.c */,
+				E5C163CC96971FF7DB5CCBA6 /* sof_fw_registry.c */,
+				1FC3BB04CEA3AF75FF4860E3 /* sof_fw_adl_n.c */,
+				62CA9B82618CE6AE8CA95096 /* sof_fw_adl_s.c */,
+				F5F4B9140B395B6C8A917D02 /* sof_fw_apl.c */,
+				D925F70E0721DD216B17508E /* sof_fw_cnl.c */,
+				68120F190E1DDBD39FACB282 /* sof_fw_ehl.c */,
+				76EECC2184D349B6B0A5EF17 /* sof_fw_icl.c */,
+				284C6B86DFAB630D768AC3C8 /* sof_fw_jsl.c */,
+				2F7DF7704713A4A1BFE052C7 /* sof_fw_tgl.c */,
+				812D7C395BEC99842D621AE6 /* sof_fw_tgl_h.c */,
 				A8DD0B8B4E27B36B0E3DE2DE /* sof_tplg_es8336.c */,
 			);
 			path = fw;
@@ -2932,6 +2960,16 @@
 			files = (
 				9355372B14130AFB65570215 /* sof_audio.cpp in Sources */,
 				3A6C6501A6AA83CF465E0CCA /* sof_fw_adl.c in Sources */,
+				56AF590D3B65B445536C9E1E /* sof_fw_registry.c in Sources */,
+				5D5BC65B4BCB027725D680A4 /* sof_fw_adl_n.c in Sources */,
+				424DA34637CD9FA14EADD443 /* sof_fw_adl_s.c in Sources */,
+				828D99B301341DEC4E80EB6D /* sof_fw_apl.c in Sources */,
+				246738C7FF2A4050F1F071A2 /* sof_fw_cnl.c in Sources */,
+				C3AD8517A07B9064105D611D /* sof_fw_ehl.c in Sources */,
+				6449C10A0B970D5E772ED0DF /* sof_fw_icl.c in Sources */,
+				0CCBA9C0F963FB45DCDA7FB2 /* sof_fw_jsl.c in Sources */,
+				5554B1A6D6EF27D75EFC09B5 /* sof_fw_tgl.c in Sources */,
+				DCDD61FCA5525DBBAD478ED0 /* sof_fw_tgl_h.c in Sources */,
 				C5FDB0F181F30B6EF5957071 /* sof_tplg_es8336.c in Sources */,
 				3A563C6D9AF687951C777268 /* BigNum128.cpp in Sources */,
 				C0DB85F34FD8730D52D6780D /* IOAudioControl.cpp in Sources */,

@@ -1,6 +1,16 @@
 /Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/sof_info.o
 /Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/sof_audio.o
 /Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/sof_fw_adl.o
+/Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/sof_fw_registry.o
+/Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/sof_fw_adl_n.o
+/Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/sof_fw_adl_s.o
+/Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/sof_fw_apl.o
+/Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/sof_fw_cnl.o
+/Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/sof_fw_ehl.o
+/Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/sof_fw_icl.o
+/Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/sof_fw_jsl.o
+/Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/sof_fw_tgl.o
+/Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/sof_fw_tgl_h.o
 /Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/sof_tplg_es8336.o
 /Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/BigNum128.o
 /Users/xiaoyanmaomao/Documents/SOF/sof/build/sof.build/Release/sof.build/Objects-normal/x86_64/IOAudioControl.o

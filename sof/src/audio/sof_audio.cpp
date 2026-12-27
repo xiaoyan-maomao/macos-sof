@@ -37,12 +37,10 @@
 #include <IOKit/audio/IOAudioLevelControl.h>
 #include <IOKit/audio/IOAudioToggleControl.h>
 #include <IOKit/audio/IOAudioSelectorControl.h>
+#include <libkern/c++/OSString.h>
+#include <libkern/c++/OSData.h>
 
 #include <sofhost/port_host.h>
-
-/* firmware payload, generated from sof-bin (see src/fw) */
-extern "C" const uint8_t sof_fw_adl[];
-extern "C" const uint32_t sof_fw_adl_size;
 extern "C" int port_sof_boot(void *pci_dev, void *workloop, void *owner, void *irq);
 extern "C" int port_irq_port_owned(void);
 extern "C" int port_irq_filter_dispatch(void);
@@ -1997,6 +1995,50 @@ bool SOFAudioDevice::initHardware(IOService *provider)
 
 	sof_stage(provider, "probe", 0);
 
+	/*
+	 * "SOF-Firmware" 覆盖：OpenCore DeviceProperties 注入的属性落在
+	 * PCI 设备（provider）上，Info.plist personality 属性落在本对象上，
+	 * 两处都看。值为 kext 内嵌固件表（src/fw/sof_fw_registry.c）里的
+	 * 镜像名；非法或表外名字被 port_fw_set_override() 拒绝并按默认
+	 * 镜像继续（配置打错不应当毁掉音频）。
+	 */
+	{
+		OSObject *val = provider->getProperty("SOF-Firmware");
+		const char *fwname = NULL;
+		char fwbuf[64];
+
+		if (!val)
+			val = getProperty("SOF-Firmware");
+		if (val) {
+			OSString *os = OSDynamicCast(OSString, val);
+
+			if (os) {
+				fwname = os->getCStringNoCopy();
+			} else {
+				OSData *od = OSDynamicCast(OSData, val);
+
+				if (od && od->getLength() &&
+				    od->getLength() < sizeof(fwbuf) &&
+				    ((const char *)od->getBytesNoCopy())[od->getLength() - 1] == '\0') {
+					strlcpy(fwbuf,
+						(const char *)od->getBytesNoCopy(),
+						sizeof(fwbuf));
+					fwname = fwbuf;
+				}
+			}
+		}
+		if (fwname && fwname[0]) {
+			int oret = port_fw_set_override(fwname);
+
+			if (oret == 0)
+				sof_info("fw: override active SOF-Firmware='%s'",
+					 fwname);
+			else
+				sof_warn("fw: override rejected (%d) '%s' - using default",
+					 oret, fwname);
+		}
+	}
+
 	pci->enablePCIPowerManagement(kPCIPMCSPowerStateD0);
 	pci->setMemoryEnable(true);
 	pci->setBusMasterEnable(true);
@@ -2034,6 +2076,21 @@ bool SOFAudioDevice::initHardware(IOService *provider)
 		return false;
 	}
 	sof_stage(provider, "firmware-ready", 0);
+
+	/*
+	 * 发布实际装载的固件镜像（SOF-FwFile）与生效的覆盖（SOF-FwOverride），
+	 * ioreg 一眼即可核对"换固件"是否生效：
+	 *   ioreg -p IOService -n SOFAudioDevice -l | grep SOF-Fw
+	 */
+	{
+		const char *served = port_fw_served_name();
+		const char *ovr = port_fw_override_name();
+
+		provider->setProperty("SOF-FwFile",
+				      served ? served : "(none)");
+		if (ovr)
+			provider->setProperty("SOF-FwOverride", ovr);
+	}
 
 	/*
 	 * The codec (ES8336 on I2C2) was probed and configured inside the

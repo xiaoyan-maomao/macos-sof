@@ -36,8 +36,7 @@ extern "C" irqreturn_t hda_dsp_ipc_pump(int irq, void *context);
 #undef kzalloc
 
 extern "C" {
-extern const uint32_t sof_fw_adl[];
-extern const uint32_t sof_fw_adl_size;
+#include <linux/port_fw.h>
 extern const uint8_t sof_tplg_es8336[];
 extern const uint32_t sof_tplg_es8336_size;
 }
@@ -1120,8 +1119,9 @@ extern "C" int port_request_firmware(const struct firmware **fw, const char *nam
 		return -ENOMEM;
 
 	/*
-	 * firmware and topology are linked into the kext; the request name must
-	 * match exactly what the ported driver produces (hda_machine_select
+	 * firmware and topology are linked into the kext and resolved against
+	 * the embedded registry (src/fw/sof_fw_registry.c); the request name
+	 * must match exactly what the ported driver produces (hda_machine_select
 	 * derives the topology name from NHLT, e.g.
 	 * "intel/sof-tplg/sof-adl-es8336-dmic4ch-ssp0.tplg"), so an unknown
 	 * name is an explicit failure instead of silently handing out the
@@ -1135,9 +1135,54 @@ extern "C" int port_request_firmware(const struct firmware **fw, const char *nam
 		}
 		f->data = (const u8 *)sof_tplg_es8336;
 		f->size = sof_tplg_es8336_size;
-	} else if (strstr(name, "sof-adl") && strstr(name, ".ri")) {
-		f->data = (const u8 *)sof_fw_adl;
-		f->size = sof_fw_adl_size;
+	} else if (strstr(name, ".ri")) {
+		/*
+		 * firmware image: strip the directory prefix
+		 * ("intel/sof/sof-adl.ri" -> "sof-adl.ri") and resolve
+		 * against the embedded registry.  A "SOF-Firmware" override
+		 * (see sof_fw_registry.c) wins over the requested name; it
+		 * was validated against the same table when it was set.
+		 */
+		const char *base = name;
+		const char *p;
+		const struct port_fw_image *img = NULL;
+		const char *ovr = port_fw_override_name();
+
+		/* strrchr() is not visible through the shim headers; the
+		 * scan is trivial and avoids the dependency entirely */
+		for (p = name; *p; p++)
+			if (*p == '/')
+				base = p + 1;
+
+		if (ovr) {
+			img = port_fw_lookup(ovr);
+			/* set_override() only accepts table names; keep the
+			 * defensive check so a poisoned table never hands
+			 * out a NULL data pointer below */
+			if (!img) {
+				port_log("fw: override '%s' vanished from registry, refusing '%s'",
+					 ovr, name);
+				port_kfree(f);
+				return -ENOENT;
+			}
+		}
+		if (!img)
+			img = port_fw_lookup(base);
+		if (!img) {
+			port_log("fw: unknown firmware request '%s' (base '%s')",
+				 name, base);
+			port_kfree(f);
+			return -ENOENT;
+		}
+		f->data = img->data;
+		f->size = img->size;
+		port_fw_mark_served(img->name);
+		if (ovr)
+			port_log("fw: serving override '%s' for request '%s' (%u bytes)",
+				 img->name, name, f->size);
+		else
+			port_log("fw: serving '%s' for request '%s' (%u bytes)",
+				 img->name, name, f->size);
 	} else {
 		port_log("fw: unknown firmware request '%s'", name);
 		port_kfree(f);

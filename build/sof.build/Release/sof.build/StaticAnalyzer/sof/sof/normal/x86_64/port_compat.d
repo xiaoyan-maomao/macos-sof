@@ -301,4 +301,5 @@ dependencies: \
   /Users/xiaoyanmaomao/Documents/SOF/sof/sof/include/port/linux/firmware.h \
   /Users/xiaoyanmaomao/Documents/SOF/sof/sof/include/port/linux/interrupt.h \
   /Users/xiaoyanmaomao/Documents/SOF/sof/sof/include/port/sound/memalloc.h \
-  /Users/xiaoyanmaomao/Documents/SOF/sof/sof/include/port/asm/page.h
+  /Users/xiaoyanmaomao/Documents/SOF/sof/sof/include/port/asm/page.h \
+  /Users/xiaoyanmaomao/Documents/SOF/sof/sof/include/port/linux/port_fw.h

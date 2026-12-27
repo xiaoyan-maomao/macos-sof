@@ -98,6 +98,30 @@ void sof_es8336_dump(char *buf, size_t size);
 /* Release the I2C2 mapping / PCI ownership taken by sof_es8336_init(). */
 void sof_es8336_free(void);
 
+/* ------------------------------------------------------ firmware override */
+
+/*
+ * The kext embeds a registry of firmware images (src/fw/sof_fw_registry.c)
+ * and serves request_firmware() from it.  "SOF-Firmware" (an IORegistry
+ * string property on the audio PCI device - OpenCore DeviceProperties or
+ * the personality's own properties) names an embedded image to serve for
+ * firmware requests instead of the requested one, making the firmware
+ * replaceable without rebuilding the kext.
+ *
+ * port_fw_set_override() validates the name against the registry and
+ * refuses unknown names (-ENOENT) as well as anything that is not a bare
+ * file name (-EINVAL); NULL or "" clears the override.  Call it before
+ * port_sof_boot() - the value is read during the firmware request inside
+ * the boot chain.
+ */
+int port_fw_set_override(const char *name);
+
+/* active override image name, or NULL when requests resolve by name */
+const char *port_fw_override_name(void);
+
+/* bare name of the last firmware image handed out by request_firmware */
+const char *port_fw_served_name(void);
+
 /* --------------------------------------------------- ASoC kcontrol bridge */
 
 /*
