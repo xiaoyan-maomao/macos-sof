@@ -61,6 +61,7 @@ sof.kext 工程（本目录）
     ├── codecs/                 Linux sound/soc/codecs 原版（实际用 es8316.c
     │                           —— ES8336 与 ES8316 同族兼容）
     └── include/port/           Linux 头文件 shim（dmi/regmap/gpiod/…）
+```
 
 ## 构建与安装
 
